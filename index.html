@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Neha! (My Kaleshi Aurat)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding-bottom: 50px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: #ff758c;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(255,117,140,0.3);
+        }
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        .highlight-text {
+            font-style: italic;
+            color: #ffeb3b;
+            font-weight: 500;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,117,140,0.4);
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,117,140,0.6);
+        }
+        .hidden {
+            display: none;
+        }
+        .question-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .option-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+        .option-btn:hover {
+            background: rgba(255, 117, 140, 0.3);
+            border-color: #ff758c;
+        }
+        #feedback {
+            margin-top: 15px;
+            font-weight: 500;
+            color: #a8ff78;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .heart {
+            color: #ff758c;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1.0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Section 1: Special Birthday Message -->
+        <div class="card" id="birthday-card">
+            <h1>Happy Birthday, Neha! <span class="heart">❤</span></h1>
+            <p style="color: #ff7eb3; font-weight: 600; margin-top: -10px; margin-bottom: 15px;">( My Kaleshi Aurat )</p>
+            <p>Ajker ei shundor dine shudu ektai dua thake, tomar jibon ta jeno hashi, khushi ar shob shundor shomvobonay bhore thake. Kotha-kathaete kalesh korleo, sotti bolte ki tumi chara matha gorom korar onno kono option-o nai! 😄</p>
+            <p>Jani na koto ta special vhabe bujhate parchi, kintu tomar ei paglami ar hashi ta amar kache onek beshi dami. Tomar shather protita muhurto jibonke aro ektu shajhiye tole. Tomake niye sobar shathe hasha, kotha bola, ar protidin notun kore kalesh korar maza-i alada—sob miliye tumi onek unique, Neha!</p>
+            <p class="highlight-text">"Tomar moto manush shobar jibone ashe na, ar je ashe tar jibon dhonno (ar shathe thanda matha noshto) hoye jay! May this year bring all the success and peace you deserve!"</p>
+            <p style="font-size: 0.95rem; color: #a8ff78; margin-top: 10px;">— Tomar nijer Fahu (Fahim)</p>
+            <button class="btn" onclick="nextSection()">Ektu Aage Cholo <span class="heart">✨</span></button>
+        </div>
+
+        <!-- Section 2: Random Life & Fun Questions -->
+        <div class="card hidden" id="question-card">
+            <h1>Choto Ekta Fun Game! <span class="heart">🎯</span></h1>
+            <p id="q-text">Tomake niye ektu aro janar pala. Dekhi kemon answer koro!</p>
+            
+            <div class="question-box">
+                <h3 id="question-title" style="margin-bottom: 10px; color: #ff7eb3;">Question 1</h3>
+                <div class="options-container" id="options-list">
+                    <!-- Options populated via JS -->
+                </div>
+                <div id="feedback"></div>
+            </div>
+            <button class="btn hidden" id="next-q-btn" onclick="nextQuestion()" style="margin-top: 20px;">Poroborti Question ➔</button>
+        </div>
+
+        <!-- Section 3: Final Sweet Note -->
+        <div class="card hidden" id="final-card">
+            <h1>You're Amazing! <span class="heart">🌟</span></h1>
+            <p>Game ta khela sesh! Kintu ek kotha na bollei noy, tumi jemoni acho, thik temoni khubi bhalo ekjon manush (jototai kalesh koro na keno!). Tomar shathe protibesh aro shundor hoye uthe.</p>
+            <p class="highlight-text">Happy Birthday abar o onek shuvokamona Neha! Sarajibon emon hashi-khushitehe ar fultu kalesh korte korte theko.</p>
+            <p style="font-size: 0.95rem; color: #ff7eb3; margin-top: 15px;">Lots of love, <br><strong>Fahu (Fahim)</strong></p>
+            <button class="btn" onclick="restart()" style="margin-top: 15px;">Abar Dekhbe? 💫</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                title: "Question 1: Amar shathe shobcheye beshi ki korte bhalo lage tomar?",
+                options: [
+                    "Faltu bishoye kalesh lagano ar jhogra kora 🤼‍♀️",
+                    "Ghumete ghumete amar matha khete thaka 😴",
+                    "Ghurte giye bhalo bhalo khabar order kora 🍔",
+                    "Shob shomoy amar upor rag dekhanor natok kora 🎭"
+                ],
+                correct: 0
+            },
+            {
+                title: "Question 2: Jodi tomake ekhuni je kono ekta jaigai ghurte jawa lagto, konta select korte?",
+                options: [
+                    "Paharer kacha-kachi kono shanto upobhon 🏔️",
+                    "Shomudrer tire thanda hawa khawar jonno 🌊",
+                    "Kono bideshi shohorer raste aka-baki ghurte 🌃",
+                    "Jekhaney jawk na keno, kalesh korar moto kisu thakte hobe 💅"
+                ],
+                correct: 3
+            },
+            {
+                title: "Question 3: Tomake jodi keu ekta magic power dite bole, tumi konta nibe?",
+                options: [
+                    "Ek chimti teke sobar matha gorom kore dewar power 🔥",
+                    "Shekhe jaiga theke onno jaigai teleports howa ✈️",
+                    "Bhotobhishot dekhe nite parara power 🔮",
+                    "Kono kosto ba stress chire fela power 💪"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQIndex = 0;
+
+        function nextSection() {
+            document.getElementById('birthday-card').classList.add('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            let q = questions[currentQIndex];
+            document.getElementById('question-title').innerText = q.title;
+            let optionsHtml = '';
+            q.options.forEach((opt, index) => {
+                optionsHtml += `<button class="option-btn" onclick="selectOption(${index})">${opt}</button>`;
+            });
+            document.getElementById('options-list').innerHTML = optionsHtml;
+            document.getElementById('feedback').innerText = '';
+            document.getElementById('next-q-btn').classList.add('hidden');
+        }
+
+        function selectOption(index) {
+            document.getElementById('feedback').innerText = "Hahaha! Exact match! Mane tomar character er shathe 100% mile gelo. 💖";
+            let buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            document.getElementById('next-q-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('question-card').classList.add('hidden');
+                document.getElementById('final-card').classList.remove('hidden');
+            }
+        }
+
+        function restart() {
+            currentQIndex = 0;
+            document.getElementById('final-card').classList.add('hidden');
+            document.getElementById('birthday-card').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
